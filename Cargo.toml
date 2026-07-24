@@ -1,0 +1,56 @@
+[package]
+name = "zipcadict"
+version = "0.1.0"
+edition = "2021"
+description = "Archive password cracking tool — supports .7z, .rar (RAR5), .zip (AES)"
+license = "MIT"
+
+[[bin]]
+name = "zipper"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Parallel engine
+rayon = "1"
+
+# Progress bar
+indicatif = "0.17"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Crypto primitives
+aes = "0.8"
+cbc = "0.1"
+sha2 = "0.10"
+sha1 = "0.10"
+pbkdf2 = { version = "0.12", features = ["simple"] }
+hmac = "0.12"
+hex = "0.4"
+
+# Archive parsing
+sevenz-rust = { version = "0.6", features = ["aes256"] }
+
+# ZIP parsing
+zip = { version = "2", features = ["aes-crypto"] }
+
+# String search (SIMD)
+memchr = "2"
+
+[dev-dependencies]
+tempfile = "3"
